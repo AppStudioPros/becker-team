@@ -135,12 +135,12 @@ export default async function BlogPostPage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }} />
       {/* Feature Image */}
       {post.feature_image && (
-        <div className="relative w-full h-64 md:h-96 overflow-hidden">
+        <div className="relative mx-auto w-full max-w-7xl aspect-video overflow-hidden bg-[#1c3023]">
           <Image
             src={post.feature_image}
             alt={post.title}
             fill
-            className="object-cover"
+            className="object-contain"
             style={{ objectPosition: post.hero_position || 'center center' }}
             sizes="100vw"
             priority
@@ -213,7 +213,7 @@ export default async function BlogPostPage({ params }: Params) {
                   src={post.mid_image}
                   alt="Article image"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="(max-width: 768px) 100vw, 672px"
                 />
               </div>

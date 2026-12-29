@@ -29,7 +29,7 @@ function PostImage({ src, title, position }: { src: string; title: string; posit
       src={src}
       alt={title}
       fill
-      className="object-cover"
+      className="object-contain"
       style={{ objectPosition: position || 'center center' }}
       fetchPriority="low"
       sizes="(min-width: 1072px) 320px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, calc(100vw - 3rem)"
@@ -189,7 +189,7 @@ export default function BlogClient({ posts, categories }: { posts: BlogPost[], c
             >
               {post.feature_image ? (
                 <div
-                  className="relative h-48 w-full overflow-hidden"
+                  className="relative h-48 w-full overflow-hidden bg-[#ede4cc]"
                   data-pending-image={visibleImages.has(post.id) ? undefined : post.id}
                 >
                   {visibleImages.has(post.id) ? (
